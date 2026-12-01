@@ -38,7 +38,7 @@
 .reveal section.reduc.retour canvas { left: 405px; }
 .reveal section.reduc.retour canvas.s4 { opacity: 1; }
 .reveal section.reduc.retour canvas.circ { box-shadow: none; }
-.reveal section.reduc.retour:has(.sources.visible) canvas.circ { opacity: 1; }
+.reveal section.reduc.retour canvas.circ { opacity: 1; }
 @keyframes pose-out { 0% { transform: none; opacity: 1; } 75% { transform: translate(-243px, -31px) scale(.012); opacity: 1; } 100% { transform: translate(-243px, -31px) scale(.012); opacity: 0; } }
 .reveal section.reduc.retour:has(.zoom.visible) canvas.s4, .reveal section.reduc.retour:has(.zoom.visible) canvas.circ { animation: pose-out 2s cubic-bezier(.5,0,.3,1) forwards; }
 .reveal section.reduc.retour p.titre-n { transition: opacity .6s; }

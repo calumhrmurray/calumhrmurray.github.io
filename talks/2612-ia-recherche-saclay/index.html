@@ -105,7 +105,7 @@
       </section>
 
       <section class="story bare reduc r5" data-background-color="#fdfcfa">
-        <p class="titre-n" style="left:90px;top:52px;width:900px;">Faire un catalogue de galaxies</p>
+        <p class="titre-n" style="left:90px;top:52px;width:900px;">Construire un catalogue de galaxies</p>
         <pre class="code" aria-hidden="true">bias = np.median(np.stack([fits.getdata(f) for f in bias_frames]), axis=0)
 flat = np.median([(fits.getdata(f) - bias) / np.median(fits.getdata(f) - bias) for f in flats], axis=0)
 sci = (raw - bias) / flat
@@ -206,7 +206,7 @@ psf = fit_psf(stars, model="moffat", beta=None)   # beta free?
             <path class="ink" style="stroke-width:5px" d="M486 150 C486 166 200 150 200 166"></path>
             <path class="ink" style="stroke-width:5px" d="M605 150 C605 166 540 150 540 166"></path>
             <path class="ink" style="stroke-width:5px" d="M731 150 C731 166 900 150 900 166"></path>
-            <path class="ink" style="stroke-width:5px" d="M812 128 C1010 128 1190 160 1190 241"></path>
+            <path class="ink" style="stroke-width:5px" d="M872 118 C1040 118 1190 160 1190 241"></path>
             <path class="ink" style="stroke-width:3.4px" d="M169 214 C169 236 60 220 60 242"></path>
             <path class="ink" style="stroke-width:3.4px" d="M201 214 C201 236 205 220 205 242"></path>
             <path class="ink" style="stroke-width:3.4px" d="M225 214 C225 236 312 220 312 242"></path>
@@ -244,7 +244,7 @@ psf = fit_psf(stars, model="moffat", beta=None)   # beta free?
           <path class="ligne" filter="url(#pinceauD6)" pathLength="1" d="M0 384 C10 384 40 391 60 384 C80 377 103 366 118 340 C133 314 132 244 152 226 C172 208 215 230 240 230 C265 230 280 227 300 228 C320 229 340 236 360 236 C380 236 400 217 420 228 C440 239 460 271 480 300 C500 329 520 404 540 404 C560 404 580 329 600 300 C620 271 640 239 660 228 C680 217 700 232 720 232 C740 232 760 223 780 228 C800 233 820 247 840 260 C860 273 880 299 900 304 C920 309 940 291 960 290 C980 289 1000 296 1020 296 C1040 296 1062 297 1080 290 C1098 283 1112 249 1130 252 C1148 255 1172 298 1190 306 C1208 314 1225 301 1240 300 C1255 299 1273 300 1280 300"></path>
         </svg>
         <p class="titre-n" style="left:90px;top:36px;width:900px;">Où se place le chercheur</p>
-        <p class="m l0 q wn" style="left:333px;top:96px;width:600px;height:40px;">Faire un catalogue des galaxies</p>
+        <p class="m l0 q wn" style="left:333px;top:96px;width:600px;height:40px;">Construire un catalogue des galaxies</p>
         <p class="m l1 c wn" style="left:75px;top:164px;width:250px;height:52px;">Sélectionner les galaxies du catalogue</p>
         <p class="m l1 c wn" style="left:415px;top:164px;width:250px;height:52px;">La chaîne photométrique</p>
         <p class="m l1 c wn" style="left:775px;top:164px;width:250px;height:52px;">Estimer les redshifts des galaxies</p>
@@ -292,12 +292,11 @@ job 4182736</pre>
       </section>
 
       <section class="story bare reduc retour" data-background-color="#ffffff">
-        <p class="titre-n" style="left:90px;top:52px;width:900px;">Faire un catalogue de galaxies</p>
+        <p class="titre-n" style="left:90px;top:52px;width:900px;">Construire un catalogue de galaxies</p>
         <canvas class="s4" aria-label="La pose réduite"></canvas><canvas class="circ" aria-label="Les sources détectées, entourées"></canvas>
         <video class="ciel" src="../../assets/spherex/allsky_redshift_loop.mp4" poster="media/skymap_first.jpg" muted="" playsinline="" loop="" data-on-fragment="zoom" aria-label="Des millions de galaxies vues par SPHEREx, tranche par tranche en redshift"></video>
         <p class="ref" style="left:880px;top:676px;width:380px;">Murray et al. 2026 · arXiv:2611.26593</p>
-        <span class="fragment sources" data-fragment-index="0" aria-hidden="true"></span>
-        <span class="fragment zoom" data-fragment-index="1" aria-hidden="true"></span>
+        <span class="fragment zoom" data-fragment-index="0" aria-hidden="true"></span>
       </section>
 
       <section class="story bare balance aq" data-background-color="#fdfcfa">
