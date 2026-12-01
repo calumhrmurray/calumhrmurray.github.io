@@ -1,0 +1,52 @@
+/* Shared by the story decks (h1_… h7_…, histoires.html); loaded after theme.css. */
+:root { --display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; --sepia: #27221e; --cool: #4a5cb0; --warm: #b06234; --red: #b2182b; --blue: #2166ac; }
+.reveal .slides section.bare::after { content: none !important; }
+.reveal .slides section.story { padding: 0; }
+.reveal section.story p, .reveal section.story h1, .reveal section.story h2 { position: absolute; margin: 0; font-family: var(--display); color: var(--sepia); border: 0; padding: 0; text-wrap: balance; }
+.reveal section.story h1 { font-size: 2.6em; font-weight: 600; line-height: 1.08; max-width: none; }
+.reveal section.story p.say { font-size: 1.45em; line-height: 1.3; }
+.reveal section.story p.huge { font-size: 2.05em; font-weight: 600; line-height: 1.14; }
+.reveal section.story p.mid { font-size: 1em; line-height: 1.4; }
+.reveal section.story p.small, .reveal section.story p.src { font-family: var(--sans); color: var(--ink-soft); font-size: 0.6em; line-height: 1.45; }
+.reveal section.story p.src { font-size: 15px; }
+.reveal section.story p.year { font-size: 1.3em; color: var(--warm); font-weight: 600; }
+.reveal section.story img, .reveal section.story video, .reveal section.story svg { position: absolute; margin: 0; max-width: none; max-height: none; }
+.reveal section.story.dark p, .reveal section.story.dark h1 { color: #f4efe4; text-shadow: 0 1px 14px rgba(0,0,0,.55); }
+.reveal section.story.dark p.src, .reveal section.story.dark p.small { color: #d9d2c4; }
+.reveal section.story s { text-decoration-thickness: 3px; text-decoration-color: var(--red); }
+.reveal .blue { color: var(--cool) !important; } .reveal .warm { color: var(--warm) !important; }
+/* dark ink on a painted sky */
+.reveal section.story.dark.ink p { color: var(--sepia); text-shadow: 0 0 18px rgba(255,255,255,.75); }
+.reveal section.story.dark.ink p.cream { color: #f7f2e6; text-shadow: 0 1px 12px rgba(0,20,40,.75); }
+/* drawings inside a sentence: they grow out of the line when their fragment is shown */
+.reveal .glyph { position: static !important; display: inline-block; width: 1.75em; height: 0.8em; vertical-align: -0.06em; margin: 0 .05em !important; overflow: visible; }
+.reveal .fragment .glyph { transform: scale(0); transform-origin: left center; transition: transform .5s cubic-bezier(.2,1.5,.4,1); transition-delay: var(--d, 0s); }
+.reveal .fragment.visible .glyph { transform: scale(1); }
+.reveal .drawn.fragment { opacity: 1; visibility: inherit; }
+/* galaxies that turn from a random angle to the aligned one when the slide is shown */
+.gal { transform-origin: 0 0; transform: rotate(var(--a1)); }
+.reveal section.present .gal { animation: turn 3.2s cubic-bezier(.45,0,.2,1) var(--d, .8s) both; }
+@keyframes turn { from { transform: rotate(var(--a0)); } to { transform: rotate(var(--a1)); } }
+/* a slow move over an engraving: give the image --from and --to transforms */
+.reveal section.present .pan { animation: pan var(--t, 7s) cubic-bezier(.4,0,.2,1) .6s both; }
+.pan { transform-origin: 0 0; transform: var(--to); }
+@keyframes pan { from { transform: var(--from); } to { transform: var(--to); } }
+/* dots that appear row by row */
+.reveal section.present .rows { animation: rows var(--t, 5s) steps(40) .5s both; }
+@keyframes rows { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+/* a stack that grows */
+.reveal section.present .rise { transform-box: fill-box; transform-origin: bottom; animation: rise 3.5s cubic-bezier(.3,0,.2,1) .4s both; }
+@keyframes rise { from { transform: scaleY(.002); } to { transform: scaleY(1); } }
+/* outlines deck */
+.reveal section.outline { padding: 26px 44px; }
+.reveal section.outline h2 { font-family: var(--display); font-size: 1.5em; border: 0; margin: 0 0 4px; }
+.reveal section.outline p, .reveal section.outline li { font-size: 19px; line-height: 1.42; margin: 0 0 8px; }
+.reveal section.outline .form { color: var(--warm); font-size: 17px; margin-bottom: 14px; }
+.reveal section.outline .q { font-family: var(--display); font-style: italic; font-size: 22px; }
+.reveal section.outline ol { margin: 4px 0 10px 1.2em; } .reveal section.outline li { margin: 2px 0; }
+.reveal section.outline b { color: var(--cool); }
+.reveal section.outline .pic { position: absolute; left: 820px; top: 110px; width: 416px; max-height: 520px; object-fit: cover; margin: 0; border-radius: 4px; }
+.reveal section.outline .body { width: 715px; }
+.reveal section.outline .tag { position: absolute; right: 44px; top: 32px; font-size: 15px; font-family: var(--sans); color: #fff; background: var(--cool); padding: 4px 12px; border-radius: 20px; margin: 0; }
+.reveal section.outline .tag.no { background: #9aa1ad; }
+.reveal table.rank { font-size: 19px; } .reveal table.rank td, .reveal table.rank th { padding: 6px 10px; }

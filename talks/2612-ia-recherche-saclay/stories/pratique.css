@@ -1,0 +1,40 @@
+/* The second half's wordless slides (result or practice). Everything starts when its slide comes up (section.present). */
+
+/* a line that draws itself: give it pathLength="1" */
+.reveal section .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.reveal section.present .draw { animation: draw var(--t, 6s) linear var(--d, 0s) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* something that appears, or fades back */
+.reveal section .appear { opacity: 0; }
+.reveal section.present .appear { animation: appear var(--t, 1.2s) ease var(--d, 0s) forwards; }
+@keyframes appear { to { opacity: var(--o, 1); } }
+.reveal section.present .recede { animation: recede var(--t, 2s) ease var(--d, 0s) forwards; }
+@keyframes recede { to { opacity: var(--o, 0.15); } }
+
+/* a traveller along a path: offset-path is set inline, in slide coordinates */
+.reveal section .travel { position: absolute; left: 0; top: 0; margin: 0; offset-rotate: 0deg; offset-distance: 0%; }
+.reveal section.present .travel { animation: travel var(--t, 10s) var(--e, linear) var(--d, 0s) forwards; }
+@keyframes travel { to { offset-distance: 100%; } }
+
+/* the eyepiece: Saturn sharpens, from an oval to three bodies to a ring */
+.reveal section .phase { opacity: 0; }
+.reveal section.present .phase.a { animation: phaseA 11s ease forwards; }
+.reveal section.present .phase.b { animation: phaseB 11s ease forwards; }
+.reveal section.present .phase.c { animation: phaseC 11s ease forwards; }
+@keyframes phaseA { 0% { opacity: 0; filter: blur(14px); } 8% { opacity: 1; } 28% { opacity: 1; filter: blur(9px); } 38% { opacity: 0; filter: blur(4px); } 100% { opacity: 0; } }
+@keyframes phaseB { 0%, 28% { opacity: 0; filter: blur(5px); } 40% { opacity: 1; filter: blur(1.5px); } 62% { opacity: 1; filter: blur(0.6px); } 72% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes phaseC { 0%, 64% { opacity: 0; filter: blur(3px); } 82% { opacity: 1; filter: blur(0); } 100% { opacity: 1; filter: blur(0); } }
+
+/* the summit: dusk falls over the painting (multiplied, like a last glaze) */
+.reveal section .dusk { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; mix-blend-mode: multiply; pointer-events: none;
+  background: linear-gradient(to bottom, #56628f 0%, #8d8aa8 34%, #c7a99c 58%, #b8a8a8 100%); }
+/* the walker: two poses in turn while walking, turning to face each stretch of the trail */
+.reveal section .walker .face { transform-origin: 50% 50%; }
+.reveal section.present .walker .face { animation: face 14s linear 0.6s both; }
+.reveal section .walker .stride.a { opacity: 0; }
+.reveal section.present .walker .stride.a { animation: strideA 0.7s steps(1, end) 0.6s 20; }
+.reveal section.present .walker .stride.b { animation: strideB 0.7s steps(1, end) 0.6s 20; }
+@keyframes strideA { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes strideB { 0% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes face { 0.00% { transform: scaleX(1); } 18.56% { transform: scaleX(-1); } 29.76% { transform: scaleX(1); } 44.75% { transform: scaleX(-1); } 53.66% { transform: scaleX(1); } 66.10% { transform: scaleX(-1); } 73.22% { transform: scaleX(1); } 83.31% { transform: scaleX(-1); } 88.90% { transform: scaleX(1); } 100% { transform: scaleX(1); } }

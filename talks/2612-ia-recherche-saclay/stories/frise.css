@@ -1,0 +1,36 @@
+/* La frise : a loose, hand-drawn horizontal timeline. Each moment is a .m block
+   centred on its x (left = the tick), above or below the line. */
+.reveal section.frise { height: 720px; top: 0; }
+/* centred by a negative margin, not a transform: a transform would isolate the images' multiply blend */
+.reveal section.frise .m { position: absolute; width: 210px; margin-left: -105px; text-align: center; }
+.reveal section.frise .m p { position: static; text-align: center; }
+.reveal section.frise .m .d { font-family: var(--sans); font-size: 17px; color: var(--warm); font-weight: 600; letter-spacing: .02em; }
+.reveal section.frise .m .l { font-family: var(--display); font-size: 30px; line-height: 1.15; color: var(--sepia); margin-top: 2px; }
+.reveal section.frise .m img { position: static; display: block; margin: 0 auto; mix-blend-mode: multiply; }
+.reveal section.frise .m.up img { margin-bottom: 8px; }
+.reveal section.frise .m.down img { margin-top: 8px; }
+/* a pencil tick joins each moment to the line (y ≈ 372): .up sits on bottom:380px, .down on top:404px */
+.reveal section.frise .m::after { content: ""; position: absolute; left: 50%; width: 1.6px; height: 22px; background: var(--sepia); opacity: .7; transform: rotate(var(--tilt, 2deg)); }
+.reveal section.frise .m.up::after { top: calc(100% + 6px); }
+.reveal section.frise .m.down::after { bottom: calc(100% + 6px); }
+.reveal section.frise .m.now .l, .reveal section.frise .m.now .d { color: var(--cool); }
+
+/* the line is drawn in pencil when the slide comes up */
+.frise-line path { fill: none; stroke: var(--sepia); stroke-linecap: round; stroke-dasharray: 1400; stroke-dashoffset: 1400; }
+.reveal section.present .frise-line path { animation: frise-draw 2.4s cubic-bezier(.5,0,.3,1) .3s forwards; }
+.reveal section.present .frise-line path.second { animation-delay: .6s; }
+@keyframes frise-draw { to { stroke-dashoffset: 0; } }
+
+/* the detailed version: a few lines under each label */
+.reveal section.frise .m .x { font-family: var(--sans); font-size: 14px; line-height: 1.35; color: var(--ink-soft, #596273); margin-top: 4px; }
+.reveal section.frise .m .x b { color: var(--sepia); font-weight: 600; }
+.reveal section.frise p.gap { font-family: var(--display); font-style: italic; font-size: 17px; color: var(--warm); width: 110px; margin-left: -55px; text-align: center; }
+
+/* the illustrated version: objects laid on the paper, slightly askew */
+.reveal section.frise .m img.photo { mix-blend-mode: normal; border-radius: 3px; box-shadow: 0 7px 20px rgba(20,24,32,.26); transform: rotate(var(--rot, 0deg)); }
+.reveal section.frise .m .k { font-family: var(--display); font-style: italic; font-size: 19px; color: var(--cool); margin-top: 2px; }
+
+/* the objection raised against each stage, one click after it */
+.reveal section.frise .m p.o { font-family: var(--display); font-style: italic; font-size: 16px; line-height: 1.25; color: var(--red); margin-top: 5px; }
+.reveal section.frise .m p.o span { display: block; font-family: var(--sans); font-style: normal; font-size: 11.5px; color: var(--ink-soft, #596273); margin-top: 2px; }
+.reveal section.frise .m p.o.none { color: var(--ink-soft, #596273); }

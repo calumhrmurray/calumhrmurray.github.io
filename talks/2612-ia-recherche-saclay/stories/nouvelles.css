@@ -1,0 +1,176 @@
+/* The 29 Nov outline: one slide per idea. Animations are driven by fragments:
+   a slide's CSS reacts to `.fragment.visible` through :has(), so the click is the only trigger. */
+
+.reveal section.story p.titre-n { font-family: var(--display); font-size: 30px; font-weight: 600; color: var(--sepia); }
+.reveal section.story p.titre-n.blue { color: var(--cool); }
+
+/* — Internet: the encyclopaedia leaves the head — */
+.tete .bk { transition: transform 1.3s cubic-bezier(.55,0,.25,1) var(--d, 0s), opacity 1.1s ease var(--d, 0s); transform-box: fill-box; transform-origin: center; }
+.reveal section.tete:has(.go.visible) .bk:not(.stay) { transform: translate(var(--dx), var(--dy)) scale(.15) rotate(var(--r, 0deg)); opacity: 0; }
+.tete .ecran-in { opacity: 1; }   /* the computer is there from the start (Calum, 30 Nov) */
+.reveal section.tete:has(.go.visible) .ecran-in { opacity: 1; }
+.tete .typed { font-family: var(--sans); font-size: 19px; fill: var(--sepia); }
+.tete .res { transition: opacity .5s ease var(--d, 1.6s); opacity: 0; }
+.reveal section.tete:has(.go.visible) .res { opacity: 1; }
+
+/* — Reduction: a raw frame cleaned step by step — */
+.reveal section.reduc canvas { position: absolute; left: 90px; top: 128px; width: 470px; height: 470px; border-radius: 3px; box-shadow: 0 8px 24px rgba(20,24,32,.3); opacity: 0; transition: opacity .9s ease, transform 1.5s cubic-bezier(.55,0,.2,1); }
+.reveal section.reduc canvas.s0 { opacity: 1; }
+.reveal section.reduc:has(.step[data-fragment-index="1"].visible) canvas.s1,
+.reveal section.reduc:has(.step[data-fragment-index="2"].visible) canvas.s2,
+.reveal section.reduc:has(.step[data-fragment-index="3"].visible) canvas.s3,
+.reveal section.reduc:has(.step[data-fragment-index="4"].visible) canvas.s4,
+.reveal section.reduc:has(.step[data-fragment-index="5"].visible) canvas.s5 { opacity: 1; }
+.reveal section.reduc p.step { font-family: var(--display); font-size: 24px; line-height: 1.2; color: var(--sepia); }
+.reveal section.reduc p.step i { display: block; font-family: var(--display); font-size: 16px; color: var(--warm); margin-top: 2px; }
+.reveal section.reduc p.step::before { content: ""; position: absolute; left: -26px; top: 12px; width: 12px; height: 2px; background: var(--sepia); opacity: .6; }
+.reveal section.reduc:has(.solved.visible) p.step { opacity: .38; transition: opacity .8s; }
+.reduc pre.code { position: absolute; left: 620px; top: 120px; width: 620px; height: 500px; margin: 0; overflow: hidden; font: 13px/1.5 ui-monospace, Menlo, monospace; color: var(--sepia); opacity: .09; white-space: pre; box-shadow: none; background: none; }
+.reveal section.present.reduc pre.code { animation: scroll-code 40s linear infinite; }
+/* slide 5: « corriger les défauts » takes off bias, flat and cosmics one after another; the sky goes at the next step */
+.reveal section.reduc.r5:has(.step[data-fragment-index="1"].visible) canvas.s1 { opacity: 1; }
+.reveal section.reduc.r5:has(.step[data-fragment-index="1"].visible) canvas.s2 { opacity: 1; transition-delay: .8s; }
+.reveal section.reduc.r5:has(.step[data-fragment-index="1"].visible) canvas.s3 { opacity: 1; transition-delay: 1.6s; }
+.reveal section.reduc.r5:has(.step[data-fragment-index="2"].visible) canvas.s4 { opacity: 1; transition-delay: 0s; }
+/* the « retour » slide: the reduced pose, centred; its sources circled; then one click zooms out to the whole sky */
+.reveal section.reduc.retour canvas { left: 405px; }
+.reveal section.reduc.retour canvas.s4 { opacity: 1; }
+.reveal section.reduc.retour canvas.circ { box-shadow: none; }
+.reveal section.reduc.retour:has(.sources.visible) canvas.circ { opacity: 1; }
+@keyframes pose-out { 0% { transform: none; opacity: 1; } 75% { transform: translate(-243px, -31px) scale(.012); opacity: 1; } 100% { transform: translate(-243px, -31px) scale(.012); opacity: 0; } }
+.reveal section.reduc.retour:has(.zoom.visible) canvas.s4, .reveal section.reduc.retour:has(.zoom.visible) canvas.circ { animation: pose-out 2s cubic-bezier(.5,0,.3,1) forwards; }
+.reveal section.reduc.retour p.titre-n { transition: opacity .6s; }
+.reveal section.reduc.retour:has(.zoom.visible) p.titre-n { opacity: 0; transition-delay: 1.4s; }
+.reveal section.reduc.retour video.ciel { position: absolute; left: 0; top: 20px; width: 1280px; height: auto; margin: 0; opacity: 0; transition: opacity 1s ease .9s; }
+.reveal section.reduc.retour:has(.zoom.visible) video.ciel { opacity: 1; }
+.reveal section.reduc.retour p.ref { font-family: var(--sans); font-size: 17px; text-align: right; color: var(--warm); margin: 0; opacity: 0; transition: opacity 1s ease 1.6s; }
+.reveal section.reduc.retour:has(.zoom.visible) p.ref { opacity: 1; }
+
+@keyframes scroll-code { from { text-indent: 0; transform: translateY(0); } to { transform: translateY(-50%); } }
+
+/* — The loop: explain, the model writes, I look, I correct — */
+.boucle .dot { offset-path: path("M640 190 A190 190 0 1 1 639.9 190"); animation: tour 6s linear infinite; }
+@keyframes tour { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.boucle .arc { stroke-dasharray: 1200; stroke-dashoffset: 1200; }
+.reveal section.present.boucle .arc { animation: draw-arc 1.6s ease .2s forwards; }
+@keyframes draw-arc { to { stroke-dashoffset: 0; } }
+.reveal section.boucle p.node { font-family: var(--display); font-size: 28px; color: var(--sepia); text-align: center; width: 300px; }
+
+/* — Lists with a drawn mark: ticks for the good, crosses for the bad, question marks — */
+.reveal section.liste p.item { font-family: var(--display); font-size: 31px; line-height: 1.2; color: var(--sepia); padding-left: 58px; }
+.reveal section.liste p.item svg { position: absolute; left: 0; top: -2px; width: 40px; height: 40px; overflow: visible; }
+.reveal section.liste p.item svg path { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 90; stroke-dashoffset: 90; transition: stroke-dashoffset .5s ease .15s; }
+.reveal section.liste p.item.visible svg path { stroke-dashoffset: 0; }
+.reveal section.liste p.item small { display: block; font-family: var(--sans); font-size: 15px; color: var(--ink-soft, #596273); margin-top: 3px; }
+.reveal section.liste.bon p.item svg path { stroke: var(--cool); }
+.reveal section.liste.mauvais p.item svg path { stroke: var(--red); }
+/* questions: the current one is dark, the earlier ones fade back */
+.reveal section.liste.questions p.item { font-style: italic; }
+.reveal section.liste.questions p.item.visible:not(.current-fragment) { opacity: .45; }
+.reveal section.liste.questions p.item svg text { font-family: var(--display); font-size: 44px; font-weight: 600; font-style: normal; fill: var(--warm); }
+
+/* — The sky map: the same list, now sorted into delegated and kept — */
+.reveal section.carte p.st { font-family: var(--display); font-size: 25px; line-height: 1.2; color: var(--sepia); transition: color .6s, opacity .6s; }
+.reveal section.carte p.st s { text-decoration: none; background: linear-gradient(var(--cool), var(--cool)) left 55% / 0% 2.5px no-repeat; transition: background-size .7s ease; }
+.reveal section.carte:has(.del0.visible) p.st.d0 s,
+.reveal section.carte:has(.del1.visible) p.st.d1 s,
+.reveal section.carte:has(.del2.visible) p.st.d2 s { background-size: 100% 2.5px; }
+.reveal section.carte:has(.del0.visible) p.st.d0,
+.reveal section.carte:has(.del1.visible) p.st.d1,
+.reveal section.carte:has(.del2.visible) p.st.d2 { opacity: .45; }
+.reveal section.carte:has(.keep.visible) p.st.k { color: var(--red); font-weight: 600; }
+.carte .ring { stroke-dasharray: 700; stroke-dashoffset: 700; transition: stroke-dashoffset 1s ease .1s; }
+.reveal section.carte:has(.keep.visible) .ring { stroke-dashoffset: 0; }
+
+/* — The balance, painted (stories/aquarelle.js): each part a canvas painted on white and
+   multiplied onto the page; the beam tips, the pans hang from it and rise and fall — */
+.reveal section.aq { height: 720px; top: 0; background: #fdfcfa; overflow: hidden; }   /* clipped: the tipping beam and pans are white canvases that would show past the slide's edges */   /* the multiply needs a page to darken inside the slide */
+.reveal section.aq canvas { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; max-width: none; max-height: none; mix-blend-mode: multiply; }
+.reveal section.aq canvas.tooth { mix-blend-mode: screen; opacity: .3; pointer-events: none; }
+.reveal section.aq div.layer { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; mix-blend-mode: multiply; }
+.reveal section.aq div.layer canvas { mix-blend-mode: multiply; }
+.balance canvas.beam { transform-origin: 640px 250px; }   /* the motion itself is in aquarelle.js */
+.reveal section.balance div.plateau canvas.fragment { transition: opacity .9s ease .2s; }
+.reveal section.balance p.side { font-family: var(--display); font-size: 22px; line-height: 1.3; text-align: center; }
+
+/* — The last slide: three washes, one per word — */
+.reveal section.trois canvas.fragment { transition: opacity 1.4s ease; }
+.reveal section.trois p.mot { font-family: var(--display); font-size: 40px; font-weight: 600; text-align: center; width: 340px; }
+.reveal section.trois p.mot small { display: block; font-size: 19px; font-weight: 400; font-style: italic; color: var(--sepia); margin-top: 6px; line-height: 1.3; }
+
+/* — Internet: the screen comes up on its own click, before the books fly — */
+.reveal section.tete:has(.ecr.visible) .ecran-in { opacity: 1; transition-delay: 0s; }
+
+/* — The analysis as a tree: the tasks go to agents, and "nous" climbs toward the question — */
+.arbre path.br { fill: none; stroke: var(--sepia); stroke-width: 2; opacity: .75; transition: stroke .8s; }
+.reveal section.arbre p.nd { font-family: var(--display); color: var(--sepia); text-align: center; background: #fbf7ee; border: 2px solid var(--sepia); border-radius: 4px; padding: 6px 8px; box-sizing: border-box; margin: 0; transition: color .8s, border-color .8s; }
+.reveal section.arbre p.racine { font-size: 26px; font-weight: 600; }
+.reveal section.arbre p.choix { font-size: 23px; line-height: 1.15; }
+.reveal section.arbre p.choix i { display: block; font-size: 16px; color: var(--warm); margin-top: 2px; }
+.reveal section.arbre p.tache { font-size: 18px; line-height: 1.15; min-height: 64px; display: flex; align-items: center; justify-content: center; }
+.reveal section.arbre p.tache::after { content: "agent"; position: absolute; left: 0; right: 0; bottom: -24px; font-family: var(--sans); font-size: 14px; letter-spacing: .04em; color: var(--cool); opacity: 0; transition: opacity .6s ease .5s; }
+.reveal section.arbre:has(.monte.visible) p.tache { color: var(--cool); border-color: var(--cool); }
+.reveal section.arbre:has(.monte.visible) p.tache::after { opacity: 1; }
+.reveal section.arbre:has(.monte.visible) path.lf { stroke: var(--cool); }
+.arbre div.nous { position: absolute; left: 20px; top: 434px; width: 1240px; height: 92px; border: 2.5px solid var(--red); border-radius: 10px; box-sizing: border-box; transition: top 1.1s cubic-bezier(.5,0,.25,1) .2s, height 1.1s cubic-bezier(.5,0,.25,1) .2s; pointer-events: none; }
+.arbre div.nous b { position: absolute; left: 14px; top: -14px; padding: 0 8px; background: #fdfcfa; font-family: var(--sans); font-size: 16px; letter-spacing: .05em; color: var(--red); }
+.reveal section.arbre:has(.monte.visible) div.nous { top: 272px; height: 98px; }
+.reveal section.arbre:has(.idees.visible) div.nous { top: 128px; height: 242px; }
+
+/* variantes de « Où se place le chercheur » (30 nov.) */
+.reveal section.story span.vartag { font-family: var(--sans); font-size: 14px; font-weight: 400; letter-spacing: .05em; color: var(--warm); margin-left: 14px; vertical-align: middle; }
+.reveal section.story p.lab { font-family: var(--display); font-style: italic; font-size: 17px; line-height: 1.15; color: var(--red); margin: 0; opacity: 0; transition: opacity .6s; }
+/* D1–D4 : la variante D, quatre mises en forme */
+.reveal section.grand p.m { font-family: var(--display); color: var(--sepia); text-align: center; margin: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1.08; text-shadow: 0 0 3px #fdfcfa, 0 0 6px #fdfcfa, 0 0 10px #fdfcfa; }
+.reveal section.grand p.m.l0 { font-size: 27px; font-weight: 600; }
+.reveal section.grand p.m.l1 { font-size: 22px; }
+.reveal section.grand p.m.q { font-weight: 600; }
+.reveal section.grand p.m.s { font-style: italic; }
+.grand path.br { fill: none; stroke: var(--sepia); stroke-width: 1.3; opacity: .55; }
+.reveal section.grand:has(.fr.visible) path.ret { opacity: 1; }
+.reveal section.grand p.leg { font-family: var(--sans); font-size: 16px; color: var(--sepia); margin: 0; text-align: right; }
+/* LLM : les preuves, des captures en pile */
+.reveal section.preuves p.item { font-size: 28px; }
+.reveal section.preuves div.carte { position: absolute; background: #fff; padding: 10px 10px 6px; box-shadow: 0 6px 18px rgba(50,35,20,.22), 0 1px 3px rgba(50,35,20,.2); box-sizing: border-box; }
+.reveal section.preuves div.carte img { position: static; display: block; width: 100%; height: auto; margin: 0 0 4px; }
+.reveal section.preuves div.carte p.cap { position: static; font-family: var(--sans); font-size: 12.5px; line-height: 1.3; color: var(--warm); margin: 2px 2px 0; }
+.reveal section.preuves div.carte.fragment { transform-origin: 50% 0; transition: opacity .4s, translate .5s cubic-bezier(.2,.9,.3,1.1); translate: 0 -16px; }
+.reveal section.preuves div.carte.fragment.visible { translate: 0 0; }
+/* tout d'un coup (Calum, 30 nov. au soir) : les coches sont déjà tracées */
+.reveal section.preuves p.item svg path { stroke-dashoffset: 0; transition: none; }
+.reveal section.profond p.m.l1 { font-size: 21px; }
+.reveal section.profond p.m.l0 { font-size: 26px; }
+/* l'arbre (variante D6) : vert = nous, bleu = agents, tout opaque */
+.peinte { --vert: #2f7d4f; --vert-lavis: #dbe7d3; --bleu-lavis: #d6dbea; }
+.peinte path.haut { fill: var(--vert-lavis); opacity: 0; transition: opacity 1s; }
+/* clic 1 : tout est vert ; clic 2 (.fb) : la frontière se trace et le bas passe au bleu (Calum, 30 nov.) */
+.peinte path.bas { fill: var(--vert-lavis); opacity: 0; transition: opacity 1s, fill 1.4s ease .4s; }
+.reveal section.peinte:has(.fb.visible) path.bas { fill: var(--bleu-lavis); }
+.peinte .ilot { fill: var(--vert-lavis); opacity: 0; transition: opacity 1s .8s; }
+.reveal section.peinte:has(.fa.visible) path.haut, .reveal section.peinte:has(.fa.visible) path.bas, .reveal section.peinte:has(.fb.visible) .ilot { opacity: 1; }
+.peinte path.ligne { fill: none; stroke: var(--vert); stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s ease-in-out; }
+.reveal section.peinte:has(.fb.visible) path.ligne { stroke-dashoffset: 0; }
+.peinte .rive { fill: none; stroke: var(--vert); stroke-width: 3.2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s ease-in-out .9s; }
+.reveal section.peinte:has(.fb.visible) .rive { stroke-dashoffset: 0; }
+.peinte path.ret { fill: none; stroke: var(--vert); stroke-width: 2.4; stroke-dasharray: 7 5; opacity: 0; transition: opacity .7s; }
+.reveal section.peinte:has(.fr.visible) path.ret { opacity: 1; }
+.peinte path.ink { fill: none; stroke: var(--sepia); stroke-linecap: round; opacity: .8; }
+.reveal section.peinte p.zone { font-family: var(--sans); font-size: 17px; letter-spacing: .08em; text-align: right; margin: 0; opacity: 0; transition: opacity .8s; }
+.reveal section.peinte p.zone.a { color: var(--cool); } .reveal section.peinte p.zone.n { color: var(--vert); }
+.reveal section.peinte:has(.fa.visible) p.zone.n, .reveal section.peinte:has(.fb.visible) p.zone.a { opacity: 1; }
+.reveal section.peinte:has(.fb.visible) p.m.s { color: var(--vert); }
+.reveal section.peinte p.m.l1 { font-size: 21px; } .reveal section.peinte p.m.l0 { font-size: 26px; } .reveal section.peinte p.m.red { font-size: 18px; }
+.reveal section.peinte p.m.l2 { font-size: 15px; }
+.peinte g.croquis ellipse, .peinte g.croquis path { fill: none; stroke: var(--sepia); stroke-width: 1.6; opacity: .85; }
+.peinte g.croquis .plein { fill: #c9b79a; stroke: var(--sepia); }
+.peinte g.croquis .gal { fill: #c9b79a; } .peinte g.croquis .arc { stroke: var(--vert); stroke-width: 1.4; }
+.reveal section.peinte p.croq { font-family: var(--display); font-style: italic; font-size: 13px; line-height: 1.1; color: var(--sepia); text-align: center; margin: 0; opacity: .85; }
+.reveal section.peinte p.croq.cmp { font-style: normal; font-family: var(--sans); font-size: 12px; font-weight: 600; }
+.reveal section.peinte pre.term { position: absolute; margin: 0; padding: 6px 8px; background: #fdfbf6; color: #3a332c; border: 1px solid rgba(60,45,30,.18); font: 11px/1.3 ui-monospace, Menlo, monospace; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,.25); white-space: pre; transform: rotate(-1.5deg); }
+.reveal section.peinte pre.term b { color: #2f7d4f; font-weight: 600; }
+.reveal section.peinte img.fig-arbre { position: absolute; margin: 0; border: 0; box-shadow: none; mix-blend-mode: multiply; }
+.reveal section.peinte img.page-article { position: absolute; margin: 0; border: 0; background: #fff; box-shadow: 0 3px 10px rgba(50,35,20,.28); transform: rotate(2deg); }
+/* la fin : une liste */
+.reveal section.liste.fin p.item { font-size: 32px; }
+.reveal section.liste.fin p.item svg path { stroke-width: 10; stroke-dasharray: none; stroke-dashoffset: 0; }
+.reveal section.liste.fin p.item small { font-size: 18px; }

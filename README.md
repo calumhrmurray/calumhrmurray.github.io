@@ -14,6 +14,7 @@ Static HTML and CSS, no build step, served by GitHub Pages. Pages built with the
 | `weak_lens.html` | An interactive gravitational lensing sandbox |
 | `spherex-sky.html` | The SPHEREx catalogue as a movie through redshift, on its own page. Linked from the catalogue section of the home page and from a figure caption in the Cambridge application; still marked `noindex` and left out of the sitemap |
 | `agentic-science.html` | The fellowship film (the Legacy SPHEREx Galaxy Catalogue built with agentic science), from `assets/film/`, re-encoded for the web from `career/firstprinciples/animation/film_sound.mp4`. Unlisted: shared by direct link only, marked `noindex` and left out of the sitemap |
+| `talks/2612-ia-recherche-saclay/` | The deck of « Chercher de l'information scientifique avec les LLM » (Saclay, 1 Dec 2026), copied from `talks/2612_IA_Recherche_Saclay` in the talks repository without its speaker notes (this repository is public); the sky film is `assets/spherex/allsky_redshift_loop.mp4`, the same file. Unlisted: direct link only, `noindex`, not in the sitemap. To update, copy again and strip the `<aside class="notes">` blocks |
 
 The first four pages share `styles.css` (ink on paper, no cards; the typeface is DM Sans, self-hosted in `assets/fonts/` under the SIL Open Font License, set by the variables `--text` and `--label` at its top) and `site.js`, which plays a
 film only while it is on screen, shows stills with the browser's play button to anyone who asks for reduced
