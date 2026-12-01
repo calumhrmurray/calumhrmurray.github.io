@@ -32,6 +32,8 @@
 .reveal section.reduc.r5:has(.step[data-fragment-index="1"].visible) canvas.s2 { opacity: 1; transition-delay: .8s; }
 .reveal section.reduc.r5:has(.step[data-fragment-index="1"].visible) canvas.s3 { opacity: 1; transition-delay: 1.6s; }
 .reveal section.reduc.r5:has(.step[data-fragment-index="2"].visible) canvas.s4 { opacity: 1; transition-delay: 0s; }
+.reveal section.reduc.r5 canvas.circ { box-shadow: none; }
+.reveal section.reduc.r5:has(.step[data-fragment-index="3"].visible) canvas.circ { opacity: 1; }
 /* the « retour » slide: the reduced pose, centred; its sources circled; then one click zooms out to the whole sky */
 .reveal section.reduc.retour canvas { left: 405px; }
 .reveal section.reduc.retour canvas.s4 { opacity: 1; }
